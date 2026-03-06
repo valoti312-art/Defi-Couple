@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#302b63"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Défi Couple"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>Défi Couple 💑</title>
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+    body{min-height:100vh;background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);font-family:Georgia,serif;color:#fff;overflow-x:hidden}
+    @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+    @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes glowPink{0%,100%{box-shadow:0 0 20px rgba(249,168,212,.4),0 4px 40px rgba(0,0,0,.4)}50%{box-shadow:0 0 60px rgba(249,168,212,.4),0 4px 40px rgba(0,0,0,.4)}}
+    @keyframes glowOrange{0%,100%{box-shadow:0 0 20px rgba(251,146,60,.4),0 4px 40px rgba(0,0,0,.4)}50%{box-shadow:0 0 60px rgba(251,146,60,.4),0 4px 40px rgba(0,0,0,.4)}}
+    @keyframes glowRed{0%,100%{box-shadow:0 0 20px rgba(239,68,68,.4),0 4px 40px rgba(0,0,0,.4)}50%{box-shadow:0 0 60px rgba(239,68,68,.4),0 4px 40px rgba(0,0,0,.4)}}
+    @keyframes glowPurple{0%,100%{box-shadow:0 0 20px rgba(192,38,211,.4),0 4px 40px rgba(0,0,0,.4)}50%{box-shadow:0 0 60px rgba(192,38,211,.4),0 4px 40px rgba(0,0,0,.4)}}
+    #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+    .star{position:absolute;border-radius:50%;background:#fff}
+    #confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:100;display:none}
+    .confetti-dot{position:absolute;width:8px;height:8px;border-radius:50%;top:-10px}
+    header{position:relative;z-index:10;text-align:center;padding:44px 20px 16px}
+    .emoji-float{font-size:36px;display:inline-block;animation:float 3s ease-in-out infinite;margin-bottom:10px}
+    h1{font-size:clamp(26px,5vw,40px);font-weight:normal;letter-spacing:5px;text-transform:uppercase;background:linear-gradient(90deg,#f9a8d4,#fff 50%,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+    .subtitle{color:rgba(255,255,255,.35);letter-spacing:4px;font-size:10px;text-transform:uppercase}
+    nav{margin-top:28px;display:flex;justify-content:center;gap:4px}
+    .nav-btn{background:transparent;border:none;border-bottom:1px solid transparent;color:rgba(255,255,255,.5);cursor:pointer;padding:8px 20px;font-size:13px;font-family:Georgia,serif;letter-spacing:2px;transition:all .3s;text-transform:uppercase}
+    .nav-btn.active{color:#fff;border-bottom-color:rgba(255,255,255,.6)}
+    main{position:relative;z-index:10;max-width:500px;margin:0 auto;padding:24px 20px 60px}
+    .section{animation:fadeIn .5s ease;display:none}
+    .section.active{display:block}
+    .levels{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+    .level-btn{border:1.5px solid;border-radius:50px;padding:8px 22px;cursor:pointer;font-family:Georgia,serif;font-size:13px;letter-spacing:1px;transition:all .3s;background:transparent;color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.18)}
+    .level-btn:hover{transform:scale(1.06)}
+    .level-btn.active-level{font-weight:bold}
+    .week-badge{text-align:center;margin-bottom:18px}
+    .week-badge span{padding:5px 18px;border-radius:50px;font-size:11px;letter-spacing:2px;border:1px solid}
+    .glass{background:rgba(255,255,255,.06);backdrop-filter:blur(24px);border-radius:24px;border:1px solid rgba(255,255,255,.12)}
+    .card{padding:44px 36px;text-align:center;position:relative;overflow:hidden}
+    .completed-badge{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,#34d399,#059669);border-radius:50px;padding:5px 14px;font-size:10px;letter-spacing:2px;color:#fff;text-transform:uppercase;display:none}
+    .card-emoji{font-size:52px;margin-bottom:18px}
+    .card-title{font-size:22px;font-weight:normal;letter-spacing:3px;margin-bottom:18px;text-transform:uppercase}
+    .card-desc{color:rgba(255,255,255,.72);line-height:1.9;font-size:15px;margin-bottom:36px;font-style:italic}
+    .action-btn{border:none;border-radius:50px;padding:15px 40px;cursor:pointer;font-family:Georgia,serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;transition:all .3s;font-weight:bold;color:#fff}
+    .action-btn:hover:not(:disabled){transform:scale(1.06) translateY(-2px)}
+    .action-btn:disabled{opacity:.55;cursor:default}
+    .tip{text-align:center;color:rgba(255,255,255,.25);font-size:11px;margin-top:20px;letter-spacing:2px}
+    .history-title{text-align:center;font-weight:normal;letter-spacing:4px;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.4);margin-bottom:28px}
+    .history-list{display:flex;flex-direction:column;gap:12px}
+    .history-item{padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+    .history-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid}
+    .history-content{flex:1}
+    .history-name{font-size:14px;letter-spacing:1px;margin-bottom:5px;display:flex;justify-content:space-between}
+    .history-check{color:#34d399;font-size:12px}
+    .history-desc{color:rgba(255,255,255,.45);font-size:12px;margin-bottom:6px;line-height:1.6;font-style:italic}
+    .history-meta{color:rgba(255,255,255,.22);font-size:11px;letter-spacing:1px}
+    .empty{padding:56px 32px;text-align:center}
+    .empty-icon{font-size:44px;margin-bottom:16px}
+    .empty-text{color:rgba(255,255,255,.35);line-height:1.9;font-style:italic}
+  </style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="confetti-wrap"></div>
+
+<header>
+  <div class="emoji-float">💑</div>
+  <h1>Défi Couple</h1>
+  <p class="subtitle">Un défi par semaine</p>
+  <nav>
+    <button class="nav-btn active" onclick="showSection('home')">✨ Défi</button>
+    <button class="nav-btn" onclick="showSection('history')">📜 Historique</button>
+  </nav>
+</header>
+
+<main>
+  <div id="section-home" class="section active">
+    <div class="levels" id="levels"></div>
+    <div class="week-badge"><span id="week-label"></span></div>
+    <div class="glass card" id="challenge-card">
+      <div class="completed-badge" id="completed-badge">✓ Complété</div>
+      <div class="card-emoji" id="card-emoji"></div>
+      <div class="card-title" id="card-title"></div>
+      <p class="card-desc" id="card-desc"></p>
+      <button class="action-btn" id="action-btn" onclick="completeChallenge()">🎯 Défi relevé !</button>
+    </div>
+    <p class="tip">Nouveau défi chaque lundi ✨</p>
+  </div>
+
+  <div id="section-history" class="section">
+    <div class="history-title">Vos aventures passées</div>
+    <div id="history-content"></div>
+  </div>
+</main>
+
+<script>
+const CHALLENGES = {
+  doux:[
+    {id:1,title:"Message Secret",desc:"Écris un message doux et glisse-le dans la poche de l'autre sans qu'il s'en aperçoive."},
+    {id:2,title:"Massage aux bougies",desc:"Prépare une ambiance bougies et offre un massage de 20 minutes sans rien demander en retour."},
+    {id:3,title:"Playlist de l'amour",desc:"Crée une playlist de 10 chansons qui décrivent ce que tu ressens pour l'autre et écoute-la ensemble."},
+    {id:4,title:"Bain à deux",desc:"Préparez un bain moussant ensemble avec des pétales de rose et une bouteille de vin."},
+    {id:5,title:"Polaroid souvenir",desc:"Prenez une photo complice et improvisez un cadre photo artisanal pour l'accrocher chez vous."},
+    {id:6,title:"Petit-déjeuner au lit",desc:"Prépare le petit-déjeuner préféré de l'autre et sers-le au lit avec une fleur."},
+    {id:7,title:"Lettre manuscrite",desc:"Écris une lettre de 3 paragraphes sur ce que tu adores chez l'autre. À lire à voix haute."},
+  ],
+  moyen:[
+    {id:8,title:"Jeu de rôle dîner",desc:"Faites semblant d'être des inconnus qui se rencontrent pour la première fois au restaurant. Séduisez-vous à nouveau."},
+    {id:9,title:"Vérité ou défi",desc:"Une version intime du jeu : chaque question doit être plus osée que la précédente."},
+    {id:10,title:"Blind touch",desc:"L'un est les yeux bandés, l'autre explore doucement son corps. Échangez après 10 minutes."},
+    {id:11,title:"Selfie interdit",desc:"Prenez une photo ensemble dans un endroit inattendu. Plus c'est audacieux, mieux c'est."},
+    {id:12,title:"Soirée sans téléphone",desc:"Téléphones éteints pendant 3h. Inventez ensemble comment passer le temps… 😏"},
+    {id:13,title:"La liste des désirs",desc:"Chacun écrit 5 choses qu'il aimerait vivre ensemble. Piquez une idée dans la liste de l'autre."},
+    {id:14,title:"Dîner sans vêtements",desc:"Cuisinez et dînez ensemble chez vous, sans tenue. Rien que pour l'ambiance complice."},
+  ],
+  hot:[
+    {id:15,title:"Message interdit au travail",desc:"Envoyez-vous des messages très suggestifs pendant la journée. L'objectif : faire monter la tension jusqu'au soir."},
+    {id:16,title:"Fantasme révélé",desc:"Chacun révèle un fantasme jamais avoué. Choisissez-en un à réaliser ensemble cette semaine."},
+    {id:17,title:"Striptease maison",desc:"L'un prépare une playlist et offre un striptease improvisé. Prenez le temps de vous désirer."},
+    {id:18,title:"Minuit interdit",desc:"Un défi choisi ensemble, à réaliser uniquement après minuit. L'heure compte autant que le défi."},
+    {id:19,title:"Photo privée",desc:"Prenez une photo osée ensemble, juste pour vous. À conserver dans un album secret."},
+    {id:20,title:"Mot de safeword",desc:"Choisissez un mot code. Ce soir, l'un donne les ordres, l'autre obéit — jusqu'au mot code."},
+    {id:21,title:"Roulette des plaisirs",desc:"Écrivez chacun 5 idées sur des papiers. Mélangez. Piochez 3 au hasard. Réalisez-en au moins 2."},
+    {id:22,title:"Séance photo coquine",desc:"Improvisez un shooting photo intime chez vous. L'un est photographe, l'autre modèle. Échangez les rôles."},
+    {id:23,title:"Le miroir",desc:"Placez un miroir dans la chambre et gardez le contact visuel tout au long. Un exercice d'intimité intense."},
+    {id:24,title:"Audio message",desc:"Enregistrez un message vocal très intime pour l'autre à écouter seul(e) pendant la journée."},
+    {id:25,title:"Déguisement secret",desc:"Chacun choisit un costume ou tenue pour l'autre. Ce soir, vous jouez vos personnages jusqu'au bout."},
+  ],
+  treshOt:[
+    {id:26,title:"Scénario écrit",desc:"Rédigez ensemble un scénario érotique de 10 lignes. Puis mettez-le en scène le soir même, mot pour mot."},
+    {id:27,title:"Heure du maître",desc:"Tirez au sort qui commande. Pendant 1h, l'autre exécute chaque demande — dans les limites fixées ensemble à l'avance."},
+    {id:28,title:"Playlist & interdits",desc:"Créez une playlist. Règle : chaque changement de chanson = changement de position ou d'action. Aucune répétition."},
+    {id:29,title:"Le contrat du soir",desc:"Chacun écrit 3 envies précises sur un papier. Échangez. Tout ce qui est sur le papier de l'autre doit être accompli."},
+    {id:30,title:"Chrono interdit",desc:"Réglez un minuteur sur 45 minutes. Objectif : ne pas aller jusqu'au bout avant la fin. Celui qui craque a perdu."},
+    {id:31,title:"Confession à voix haute",desc:"Dans l'obscurité totale, chacun décrit à voix haute ce qu'il veut faire à l'autre — en détail — avant d'agir."},
+    {id:32,title:"Nuit sans limites",desc:"Pas de téléphone, pas d'heure de coucher. Vous explorez ensemble tout ce que vous n'avez jamais osé demander."},
+  ],
+};
+
+const LEVELS = {
+  doux:    {label:"Doux",    emoji:"🌸",color:"#f9a8d4",glow:"glowPink",  bg:"rgba(249,168,212,.18)"},
+  moyen:   {label:"Moyen",  emoji:"🌶️",color:"#fb923c",glow:"glowOrange",bg:"rgba(251,146,60,.18)"},
+  hot:     {label:"Hot",    emoji:"🔥",color:"#ef4444",glow:"glowRed",   bg:"rgba(239,68,68,.18)"},
+  treshOt: {label:"Très Hot",emoji:"💋",color:"#c026d3",glow:"glowPurple",bg:"rgba(192,38,211,.18)"},
+};
+
+function getWeekKey(){
+  const now=new Date(),start=new Date(now.getFullYear(),0,1);
+  const week=Math.ceil(((now-start)/86400000+start.getDay()+1)/7);
+  return `${now.getFullYear()}-W${week}`;
+}
+function seeded(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/0xffffffff};}
+
+let level = localStorage.getItem('dc_level')||'moyen';
+let history = JSON.parse(localStorage.getItem('dc_history')||'[]');
+
+// Generate stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const w=((i*7+3)%3)+1;
+  s.style.cssText=`width:${w}px;height:${w}px;left:${(i*37+11)%100}%;top:${(i*53+7)%100}%;opacity:${(((i*13+5)%7)/10)+.2};animation:twinkle ${((i*11+2)%3)+2}s ease-in-out ${(i*17+3)%3}s infinite`;
+  starsEl.appendChild(s);
+}
+
+// Generate confetti
+const confWrap=document.getElementById('confetti-wrap');
+const COLORS=["#f9a8d4","#fb923c","#ef4444","#fbbf24","#34d399"];
+for(let i=0;i<40;i++){
+  const d=document.createElement('div');
+  d.className='confetti-dot';
+  d.style.cssText=`left:${(i*73+11)%100}%;background:${COLORS[i%5]};animation:fall ${((i*7+1)%2)+1}s ease-in ${((i*13+3)%10)/10}s forwards`;
+  confWrap.appendChild(d);
+}
+
+function renderLevels(){
+  const el=document.getElementById('levels');
+  el.innerHTML='';
+  Object.entries(LEVELS).forEach(([key,cfg])=>{
+    const btn=document.createElement('button');
+    btn.className='level-btn'+(key===level?' active-level':'');
+    btn.textContent=`${cfg.emoji} ${cfg.label}`;
+    btn.style.borderColor=key===level?cfg.color:'rgba(255,255,255,.18)';
+    btn.style.color=key===level?cfg.color:'rgba(255,255,255,.45)';
+    btn.style.background=key===level?cfg.bg:'transparent';
+    btn.onclick=()=>{level=key;localStorage.setItem('dc_level',key);renderAll();};
+    el.appendChild(btn);
+  });
+}
+
+function renderCard(){
+  const cfg=LEVELS[level];
+  const wk=getWeekKey();
+  const seed=wk.split('').reduce((a,c)=>a+c.charCodeAt(0),0)+level.length*7;
+  const rng=seeded(seed);
+  const pool=CHALLENGES[level];
+  const ch=pool[Math.floor(rng()*pool.length)];
+  const done=history.some(h=>h.weekKey===wk&&h.level===level);
+
+  document.getElementById('week-label').textContent=wk.replace('-',' • ');
+  document.getElementById('week-label').style.color=cfg.color;
+  document.getElementById('week-label').style.borderColor=cfg.color+'70';
+  document.getElementById('week-label').style.background=cfg.bg;
+
+  document.getElementById('card-emoji').textContent=cfg.emoji;
+  document.getElementById('card-title').textContent=ch.title;
+  document.getElementById('card-title').style.color=cfg.color;
+  document.getElementById('card-desc').textContent=ch.desc;
+
+  const card=document.getElementById('challenge-card');
+  card.style.animation=done?'none':`${cfg.glow} 3s ease-in-out infinite`;
+
+  const badge=document.getElementById('completed-badge');
+  badge.style.display=done?'block':'none';
+
+  const btn=document.getElementById('action-btn');
+  btn.disabled=done;
+  btn.textContent=done?'✓ Défi relevé !':'🎯 Défi relevé !';
+  btn.style.background=done?'rgba(52,211,153,.15)':`linear-gradient(135deg,${cfg.color},${cfg.color}bb)`;
+  btn.style.boxShadow=done?'none':`0 8px 30px ${cfg.color}66`;
+
+  // Store current challenge for completion
+  btn._challenge={weekKey:wk,level,title:ch.title,desc:ch.desc,emoji:cfg.emoji};
+}
+
+function renderHistory(){
+  const el=document.getElementById('history-content');
+  if(history.length===0){
+    el.innerHTML=`<div class="glass empty"><div class="empty-icon">📭</div><p class="empty-text">Aucun défi complété pour l'instant.<br/>Relevez votre premier défi !</p></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="history-list">${[...history].reverse().map(h=>{
+    const c=LEVELS[h.level]||LEVELS.moyen;
+    return `<div class="glass history-item">
+      <div class="history-icon" style="background:${c.bg};border-color:${c.color}40">${h.emoji}</div>
+      <div class="history-content">
+        <div class="history-name"><span style="color:${c.color}">${h.title}</span><span class="history-check">✓</span></div>
+        <p class="history-desc">${h.desc}</p>
+        <span class="history-meta">${h.date} • ${c.label}</span>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderAll(){renderLevels();renderCard();renderHistory();}
+
+function showSection(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['home','history'][i]===name);
+  });
+}
+
+function completeChallenge(){
+  const btn=document.getElementById('action-btn');
+  if(btn.disabled)return;
+  btn.disabled=true;
+  btn.textContent='⏳ En cours...';
+  setTimeout(()=>{
+    const ch=btn._challenge;
+    history.push({...ch,date:new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})});
+    localStorage.setItem('dc_history',JSON.stringify(history));
+    renderAll();
+    // Show confetti
+    confWrap.style.display='block';
+    setTimeout(()=>confWrap.style.display='none',3000);
+  },800);
+}
+
+renderAll();
+</script>
+</body>
+</html>
